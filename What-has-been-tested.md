@@ -73,7 +73,7 @@ use one of these, you are the first to try it for real — reports are welcome.
 | OpenID Connect (SSO) | **Simulated** | Against a mock identity provider only. **No real provider was ever used: not Google, not Entra ID, not Okta, not Keycloak.** |
 | Several SSO providers, per organization or project | **Simulated** | Same mock. |
 | SCIM provisioning | **Tests only** | The API was called directly. No real identity provider ever provisioned an account. |
-| First-run setup page and setup code | **Real**, locally | On a throwaway instance: the code in the log matches `vulnizard setup-code`; a wrong code is refused, the right one creates the administrator, and a replay afterwards finds no page. Not tried in the container nor on NixOS. |
+| First-run setup page and setup code | **Real**, locally | On a throwaway instance: two starts give two codes and the older one is refused; the code in the log matches `vulnizard setup-code`; the right one creates the administrator, and a replay afterwards finds no page. Not tried in the container nor on NixOS. |
 | CVEs by source (list filter, sources on a CVE page) | **Tests only**, partly real | The command-line search was run on real data (420,000 CVEs); the web filter is covered by tests only. |
 | Security log | **Tests only** | |
 | Chained logs, signed exports, `vulnizard log verify` | **Real**, locally | On a throwaway instance: a genuine export verifies; a changed field, a removed entry and a wrong key are each refused. The migration that chains existing entries ran on a real database (85 audit entries). No independent implementation of the verification exists. |
