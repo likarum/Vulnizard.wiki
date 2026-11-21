@@ -5,7 +5,7 @@ machine. This page says, feature by feature, how far each one was really verifie
 assumes more than what was done. "Works in the tests" and "works against the real service" are
 different things, and several features have only the first.
 
-Last updated for version 0.1.2 (plus the unreleased 0.1.3 changes).
+Last updated for version 0.2.0 (merged, not yet tagged).
 
 ## How to read the levels
 
@@ -43,10 +43,12 @@ use one of these, you are the first to try it for real — reports are welcome.
 | CISA KEV, EPSS | **Real** | Synchronized for real on that instance. |
 | CISA Vulnrichment (SSVC) | **Real** | Synchronized for real, runs in the periodic cycle. |
 | OSV, Exploit-DB, Metasploit | **Tests only** | Parsers tested on sample data. Not re-verified against the live feeds recently. |
+| Nuclei templates | **Real** | The real index was read (4,711 CVEs with a template) on a throwaway database. Not yet run in the periodic cycle of a long-lived instance. |
 | Debian advisories (system packages) | **Real** | The real export was parsed (191,646 advisories); a backported OpenSSH fix was recognised correctly. Preview feature, off by default. |
 | Change history of a CVE, daily reports | **Tests only** | |
 | Matching an application to CVEs | **Real**, with limits | Used on real applications. Matching is by substring of the product name and is approximate: false positives and false negatives exist. |
-| Incremental syncs after downtime or failure | **Not tested** | Behaviour after a long interruption has not been examined. |
+| Incremental syncs after downtime or failure | **Tests only**, partly real | Reviewed in 0.2: sources that skipped a cycle were never refreshed again, NVD lost one day in a hundred, Vulnrichment read only the first hundred changes. Fixed and covered by tests; the skip behaviour was checked for real with CISA KEV. A real multi-week interruption was not reproduced. |
+| Limit on repeated sync requests | **Tests only** | |
 
 ## Web interface
 
@@ -56,6 +58,7 @@ use one of these, you are the first to try it for real — reports are welcome.
 | Evolution charts, state at a past date, audit of decisions | **Real** | Looked at by hand with real data; covered by tests. |
 | Roles at instance, organization and project level | **Tests only** | Isolation between organizations was also attacked during the security audit and held. |
 | Filters that apply while typing | **Real** | Driven in a real Chromium, on a full list and on a paginated one. |
+| Layout on a phone | **Simulated** | Fifteen pages measured in Chromium emulating a 390 px screen, with real data: none is wider than the screen; wide tables scroll inside their box. Not tried on a real phone, nor in Safari. |
 | Browsers other than Chromium | **Not tested** | Firefox and Safari were never tried. |
 | Use at scale | **Not tested** | A few users, a few dozen applications. See the disclaimer. |
 
@@ -71,6 +74,7 @@ use one of these, you are the first to try it for real — reports are welcome.
 | Several SSO providers, per organization or project | **Simulated** | Same mock. |
 | SCIM provisioning | **Tests only** | The API was called directly. No real identity provider ever provisioned an account. |
 | Security log | **Tests only** | |
+| Chained logs, signed exports, `vulnizard log verify` | **Real**, locally | On a throwaway instance: a genuine export verifies; a changed field, a removed entry and a wrong key are each refused. The migration that chains existing entries ran on a real database (85 audit entries). No independent implementation of the verification exists. |
 
 ## Notifications
 
@@ -78,7 +82,7 @@ use one of these, you are the first to try it for real — reports are welcome.
 |---|---|---|
 | Email | **Simulated** | Delivered to a local mail sink over plain SMTP. Never sent through a real provider; STARTTLS and TLS submission were not exercised. |
 | Slack, ntfy, generic webhook | **Tests only** | Never delivered to a real Slack workspace, ntfy server or webhook receiver. |
-| Browser notifications (Web Push) | **Not working as far as known** | Never delivered to a real browser; reported broken on a local instance (see the issues). |
+| Browser notifications (Web Push) | **Partly real** | With a real Chrome: the subscription, the push service accepting the server's message, and the service worker fetching the inbox. The notification appearing on screen could not be observed (headless browser). Firefox and Safari push services were never tried. |
 | Rules by event and CVSS | **Tests only** | |
 
 ## MCP server and API
