@@ -96,7 +96,19 @@ vulnizard-collector-enroll https://vulnizard.example.org --new-key
 
 Without the package, pass `--new-key` to `vulnizard-collector enroll`.
 
-Also revoke a machine whose package was purged: `apt purge vulnizard-collector` erases the key.
+## Replace a lost key
+
+A machine whose key is gone (reinstalled system, state directory removed) takes its place back without a revocation.
+
+1. Enroll the machine again, under the same name. It gets a new key.
+2. In the *Machines* view, the machine waits with the mark "Asks to replace the approved machine of this name".
+3. Compare the fingerprint with the one the machine printed, then approve it.
+
+Approving revokes the key it replaces. The machine keeps its inventory source, its project and what was decided there.
+
+- Until the approval, nothing changes for the approved machine: it still delivers with its key.
+- One machine at a time may ask to replace another.
+- Refuse the request when nobody reinstalled that machine: another machine asked under its name. The security log keeps the address it came from.
 
 Deleting the inventory source of a machine in its project sends the machine back to waiting.
 
@@ -161,5 +173,5 @@ Without the package (another init system, a container), do the same by hand:
 - **No privilege.** The package runs the collector as a user of its own with no capability, a read-only system, no home, no device.
 - **Nothing to pull in.** The collector is one static binary with no library of the system, and the package depends on `ca-certificates` only.
 - **The key never leaves.** `enroll` generates an Ed25519 key on the machine. The server holds the public half only: a copy of its database lets nobody deliver as a machine.
-- **Nobody takes the place of a machine.** The machine signs each delivery with its identifier, the time, a counter that only grows and the hash of the body. Vulnizard refuses a changed body, a wrong key, a time too far from now or a counter already used, and writes the refusal in the security log. It also refuses a name already held by another key in the organization.
+- **Nobody takes the place of a machine.** The machine signs each delivery with its identifier, the time, a counter that only grows and the hash of the body. Vulnizard refuses a changed body, a wrong key, a time too far from now or a counter already used, and writes the refusal in the security log. A name held by another key is never taken by itself: the newcomer is refused while the holder waits, and waits for an approval when the holder is approved. See [Replace a lost key](#replace-a-lost-key).
 - **Nothing appears by itself.** A machine waits until someone approves it into a project, and nothing it sends is kept before that.

@@ -139,7 +139,15 @@ At its first installation, the package suggests the `unattended-upgrades` settin
 
 ### Remove the package
 
-Removing the package stops the timer and the watch of the packages. Purging it (`apt purge vulnizard-collector`) erases the key: [revoke the machine](Machines#revoke-a-machine) in Vulnizard.
+Removing or purging the package stops the deliveries and keeps the key of the machine in `/var/lib/vulnizard-collector`. Installed again, the package delivers as the same machine, with no new approval.
+
+To forget a machine for good:
+
+1. Purge the package.
+2. Remove `/var/lib/vulnizard-collector`.
+3. [Revoke the machine](Machines#revoke-a-machine) in Vulnizard.
+
+Until a machine enrolls, its service is skipped: it does not fail.
 
 ### Build the package
 

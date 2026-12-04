@@ -51,7 +51,7 @@ The package of the collector suggests this setting at its first installation whe
    apt list '~o'
    ```
 
-2. Read the list. **The collector itself is in it** when it was installed from its `.deb`, and purging it erases the key of the machine.
+2. Read the list. **The collector itself is in it** when it was installed from its `.deb`. Purging it keeps the key of the machine: install the package again and it delivers as before.
 3. Purge what you do not keep. The release notes of Debian ask to do it after each upgrade of release, with `apt purge '~o'`.
 
 ## Packages that are still held
